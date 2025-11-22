@@ -1,0 +1,305 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Users table
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  firstName     String?   @map("first_name")
+  lastName      String?   @map("last_name")
+  phone         String?
+  role          UserRole  @default(CLIENT)
+  locale        String    @default("en")
+  avatarUrl     String?   @map("avatar_url")
+  isVerified    Boolean   @default(false) @map("is_verified")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  blogPosts     BlogPost[]
+  inquiries     Inquiry[] @relation("AssignedInquiries")
+
+  @@map("users")
+}
+
+enum UserRole {
+  ADMIN
+  CLIENT
+  GUEST
+}
+
+// Services table
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  icon        String?
+  imageUrl    String?  @map("image_url")
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  orderIndex  Int      @default(0) @map("order_index")
+  status      Status   @default(PUBLISHED)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  translations ServiceTranslation[]
+  packages     Package[]
+  portfolio    Portfolio[]
+
+  @@map("services")
+}
+
+model ServiceTranslation {
+  id               String   @id @default(cuid())
+  serviceId        String   @map("service_id")
+  locale           String
+  title            String
+  subtitle         String?
+  description      String?  @db.Text
+  shortDescription String?  @map("short_description")
+  features         Json?
+  process          Json?
+  deliverables     Json?
+  metaTitle        String?  @map("meta_title")
+  metaDescription  String?  @map("meta_description") @db.Text
+
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceId, locale])
+  @@map("service_translations")
+}
+
+// Packages table
+model Package {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  serviceId   String?  @map("service_id")
+  price       Decimal  @db.Decimal(10, 2)
+  currency    String   @default("USD")
+  isPopular   Boolean  @default(false) @map("is_popular")
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  orderIndex  Int      @default(0) @map("order_index")
+  status      Status   @default(PUBLISHED)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  service      Service?             @relation(fields: [serviceId], references: [id])
+  translations PackageTranslation[]
+
+  @@map("packages")
+}
+
+model PackageTranslation {
+  id          String  @id @default(cuid())
+  packageId   String  @map("package_id")
+  locale      String
+  name        String
+  description String? @db.Text
+  features    Json?
+
+  package Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, locale])
+  @@map("package_translations")
+}
+
+// Portfolio table
+model Portfolio {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  serviceId      String?   @map("service_id")
+  clientName     String?   @map("client_name")
+  clientLogo     String?   @map("client_logo")
+  featuredImage  String    @map("featured_image")
+  galleryImages  Json?     @map("gallery_images")
+  technologies   Json?
+  projectUrl     String?   @map("project_url")
+  completionDate DateTime? @map("completion_date")
+  isFeatured     Boolean   @default(false) @map("is_featured")
+  orderIndex     Int       @default(0) @map("order_index")
+  status         Status    @default(PUBLISHED)
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  service      Service?               @relation(fields: [serviceId], references: [id])
+  translations PortfolioTranslation[]
+
+  @@map("portfolio")
+}
+
+model PortfolioTranslation {
+  id              String  @id @default(cuid())
+  portfolioId     String  @map("portfolio_id")
+  locale          String
+  title           String
+  subtitle        String?
+  description     String? @db.Text
+  challenge       String? @db.Text
+  solution        String? @db.Text
+  results         String? @db.Text
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description") @db.Text
+
+  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+
+  @@unique([portfolioId, locale])
+  @@map("portfolio_translations")
+}
+
+// Blog posts table
+model BlogPost {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  authorId      String?   @map("author_id")
+  category      String?
+  featuredImage String?   @map("featured_image")
+  readingTime   Int?      @map("reading_time")
+  views         Int       @default(0)
+  isFeatured    Boolean   @default(false) @map("is_featured")
+  publishedAt   DateTime? @map("published_at")
+  status        Status    @default(DRAFT)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  author       User?               @relation(fields: [authorId], references: [id])
+  translations BlogTranslation[]
+
+  @@map("blog_posts")
+}
+
+model BlogTranslation {
+  id              String  @id @default(cuid())
+  postId          String  @map("post_id")
+  locale          String
+  title           String
+  excerpt         String? @db.Text
+  content         String  @db.Text
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description") @db.Text
+  tags            Json?
+
+  post BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, locale])
+  @@map("blog_translations")
+}
+
+// Testimonials table
+model Testimonial {
+  id             String           @id @default(cuid())
+  clientName     String           @map("client_name")
+  clientPosition String?          @map("client_position")
+  clientCompany  String?          @map("client_company")
+  clientPhoto    String?          @map("client_photo")
+  rating         Int              @default(5)
+  isFeatured     Boolean          @default(false) @map("is_featured")
+  status         TestimonialStatus @default(PENDING)
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  translations TestimonialTranslation[]
+
+  @@map("testimonials")
+}
+
+model TestimonialTranslation {
+  id            String @id @default(cuid())
+  testimonialId String @map("testimonial_id")
+  locale        String
+  content       String @db.Text
+
+  testimonial Testimonial @relation(fields: [testimonialId], references: [id], onDelete: Cascade)
+
+  @@unique([testimonialId, locale])
+  @@map("testimonial_translations")
+}
+
+// Inquiries table
+model Inquiry {
+  id          String        @id @default(cuid())
+  type        InquiryType
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  subject     String?
+  message     String        @db.Text
+  services    Json?
+  budgetRange String?       @map("budget_range")
+  timeline    String?
+  attachments Json?
+  status      InquiryStatus @default(NEW)
+  assignedTo  String?       @map("assigned_to")
+  locale      String?
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  assignedUser User? @relation("AssignedInquiries", fields: [assignedTo], references: [id])
+
+  @@map("inquiries")
+}
+
+enum InquiryType {
+  CONTACT
+  QUOTE
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+}
+
+// Newsletter subscribers
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  locale         String?
+  isActive       Boolean   @default(true) @map("is_active")
+  subscribedAt   DateTime  @default(now()) @map("subscribed_at")
+  unsubscribedAt DateTime? @map("unsubscribed_at")
+
+  @@map("newsletter_subscribers")
+}
+
+// FAQ
+model FAQ {
+  id         String   @id @default(cuid())
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  translations FAQTranslation[]
+
+  @@map("faqs")
+}
+
+model FAQTranslation {
+  id       String @id @default(cuid())
+  faqId    String @map("faq_id")
+  locale   String
+  question String
+  answer   String @db.Text
+
+  faq FAQ @relation(fields: [faqId], references: [id], onDelete: Cascade)
+
+  @@unique([faqId, locale])
+  @@map("faq_translations")
+}
+
+enum Status {
+  PUBLISHED
+  DRAFT
+}
+
+enum TestimonialStatus {
+  PUBLISHED
+  PENDING
+}

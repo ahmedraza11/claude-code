@@ -1,0 +1,132 @@
+{
+  "pageTitle": "Our Services",
+  "pageSubtitle": "Comprehensive digital solutions to help your business grow",
+  "services": {
+    "logoDesign": {
+      "title": "Logo Design & Branding",
+      "shortDescription": "Create a memorable brand identity that stands out",
+      "description": "We craft unique and memorable logos that capture your brand's essence and help you stand out in a crowded marketplace.",
+      "features": [
+        "Custom logo design",
+        "Brand identity development",
+        "Style guide creation",
+        "Business card design",
+        "Stationery design"
+      ]
+    },
+    "webDesign": {
+      "title": "Web Design",
+      "shortDescription": "Beautiful, user-friendly website designs",
+      "description": "Our creative team designs stunning, user-centered websites that engage visitors and drive conversions.",
+      "features": [
+        "Custom website design",
+        "Responsive layouts",
+        "UI/UX optimization",
+        "Wireframing & prototyping",
+        "Design system creation"
+      ]
+    },
+    "webDevelopment": {
+      "title": "Web Development",
+      "shortDescription": "Robust and scalable web solutions",
+      "description": "We build powerful, scalable web applications using the latest technologies and best practices.",
+      "features": [
+        "Frontend development",
+        "Backend development",
+        "API integration",
+        "Database design",
+        "Performance optimization"
+      ]
+    },
+    "ecommerce": {
+      "title": "E-Commerce Solutions",
+      "shortDescription": "Complete online store solutions",
+      "description": "Launch your online business with our comprehensive e-commerce solutions tailored to your needs.",
+      "features": [
+        "Custom e-commerce development",
+        "Shopping cart integration",
+        "Payment gateway setup",
+        "Inventory management",
+        "Order tracking system"
+      ]
+    },
+    "mobileApp": {
+      "title": "Mobile App Development",
+      "shortDescription": "Native and cross-platform mobile apps",
+      "description": "We develop high-performance mobile applications for iOS and Android platforms.",
+      "features": [
+        "iOS app development",
+        "Android app development",
+        "Cross-platform solutions",
+        "App store optimization",
+        "Maintenance & support"
+      ]
+    },
+    "digitalMarketing": {
+      "title": "Digital Marketing",
+      "shortDescription": "Strategic marketing to grow your business",
+      "description": "Boost your online presence with our data-driven digital marketing strategies.",
+      "features": [
+        "Social media marketing",
+        "Email marketing",
+        "Content marketing",
+        "PPC advertising",
+        "Analytics & reporting"
+      ]
+    },
+    "seo": {
+      "title": "SEO Services",
+      "shortDescription": "Improve your search engine rankings",
+      "description": "Increase your visibility on search engines and drive organic traffic to your website.",
+      "features": [
+        "Keyword research",
+        "On-page optimization",
+        "Technical SEO",
+        "Link building",
+        "SEO audits"
+      ]
+    },
+    "animation": {
+      "title": "Animation & Video Production",
+      "shortDescription": "Engaging motion graphics and videos",
+      "description": "Create engaging visual content that captures attention and tells your brand story.",
+      "features": [
+        "2D/3D animation",
+        "Motion graphics",
+        "Explainer videos",
+        "Product videos",
+        "Video editing"
+      ]
+    }
+  },
+  "process": {
+    "title": "Our Process",
+    "subtitle": "How we bring your vision to life",
+    "steps": {
+      "discovery": {
+        "title": "Discovery",
+        "description": "We understand your goals, requirements, and target audience"
+      },
+      "planning": {
+        "title": "Planning",
+        "description": "We create a detailed roadmap and strategy for your project"
+      },
+      "design": {
+        "title": "Design",
+        "description": "Our creative team crafts beautiful and functional designs"
+      },
+      "development": {
+        "title": "Development",
+        "description": "We build your solution using cutting-edge technologies"
+      },
+      "testing": {
+        "title": "Testing",
+        "description": "Rigorous testing ensures quality and performance"
+      },
+      "launch": {
+        "title": "Launch",
+        "description": "We deploy your project and provide ongoing support"
+      }
+    }
+  }
+}

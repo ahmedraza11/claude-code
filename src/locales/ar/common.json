@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "خدماتنا",
+    "portfolio": "أعمالنا",
+    "packages": "الباقات",
+    "blog": "المدونة",
+    "contact": "اتصل بنا",
+    "getQuote": "احصل على عرض سعر"
+  },
+  "footer": {
+    "companyName": "الخدمات الرقمية",
+    "tagline": "نحول حضورك الرقمي",
+    "description": "نحن وكالة رقمية رائدة متخصصة في تصميم وتطوير المواقع وحلول التسويق الرقمي.",
+    "quickLinks": "روابط سريعة",
+    "ourServices": "خدماتنا",
+    "contactInfo": "معلومات الاتصال",
+    "address": "123 شارع الأعمال، مدينة التقنية",
+    "phone": "+966 12 345 6789",
+    "email": "info@digitalservices.com",
+    "newsletter": "النشرة الإخبارية",
+    "newsletterDesc": "اشترك في نشرتنا الإخبارية للحصول على التحديثات",
+    "subscribe": "اشترك",
+    "emailPlaceholder": "أدخل بريدك الإلكتروني",
+    "copyright": "جميع الحقوق محفوظة",
+    "privacyPolicy": "سياسة الخصوصية",
+    "termsOfService": "شروط الخدمة"
+  },
+  "cta": {
+    "getStarted": "ابدأ الآن",
+    "learnMore": "اعرف المزيد",
+    "viewAll": "عرض الكل",
+    "readMore": "اقرأ المزيد",
+    "contactUs": "اتصل بنا",
+    "requestQuote": "اطلب عرض سعر",
+    "viewProject": "عرض المشروع",
+    "seeMore": "شاهد المزيد"
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما",
+    "noResults": "لا توجد نتائج",
+    "search": "بحث",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق"
+  }
+}
